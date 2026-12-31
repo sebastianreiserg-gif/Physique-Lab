@@ -431,6 +431,17 @@
   .guide-head{ display:flex; align-items:baseline; justify-content:space-between; margin-top:16px; } .guide-head h4{ margin:0; font-size:20px; } .guide-head small{ font-size:14px; font-weight:400; color:var(--text-dim); } .guide-head span{ font-size:13.5px; color:var(--text-dim); } #guideSteps{ margin:10px 0; padding-left:22px; font-size:15.5px; line-height:1.5; } #guideSteps li{ margin-bottom:7px; padding-left:3px; } #guideSteps li::marker{ color:var(--gold); font-weight:700; } #guideInput{ font-size:20px !important; min-height:52px; }
   #guideCard .btn-row button:disabled{ opacity:.35; } .tips{ list-style:none; padding:0; margin:0 0 14px; font-size:14.5px; line-height:1.5; color:var(--text-dim); } .tips li{ padding:9px 0; border-bottom:1px solid var(--line); } .tips li:last-child{ border:none; } .tips b{ color:var(--text); }
   #mapPins button{ position:absolute; transform:translateY(-50%); width:72px; min-height:44px; padding:4px 6px; border-radius:9px; border:1px solid rgba(240,185,43,.45); background:rgba(20,23,28,.82); color:var(--text); cursor:pointer; text-align:center; } #mapPins span{ display:block; font-size:12px; color:var(--text-dim); } #mapPins b{ font-size:15px; } #mapPins .empty b{ color:var(--gold); font-size:13px; }
+  .q-top{ display:flex; align-items:center; gap:18px; } .q-ring{ flex:0 0 124px; width:124px; height:124px; font-family:var(--font-body); } .q-macs{ flex:1; min-width:0; display:grid; gap:11px; } .q-mac{ display:grid; grid-template-columns:1fr auto; font-size:13.5px; color:var(--text-dim); } .q-mac b{ color:var(--text); font-size:15px; font-variant-numeric:tabular-nums; } .q-mac small{ font-weight:400; font-size:12.5px; color:var(--text-dim); } .q-mac .bar-track{ grid-column:1/-1; height:6px; margin-top:4px; }
+  .q-sub{ font-size:13.5px; color:var(--text-dim); margin:10px 0 12px; } .q-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:64px; padding:10px 0; background:none; border:none; border-top:1px solid var(--line); color:var(--text); text-align:left; cursor:pointer; font-family:var(--font-body); } .q-row > span{ min-width:0; } .q-row b{ display:block; font-size:17px; } .q-row small{ display:block; font-size:13px; color:var(--text-dim); } .q-row i{ flex:0 0 auto; font-style:normal; font-size:14px; font-weight:600; color:var(--gold); padding:8px 0 8px 8px; } #todayWidget .btn-row{ margin-top:8px; flex-wrap:nowrap; }
+  .qa-plus{ display:grid; place-items:center; width:34px; height:26px; margin:-1px 0; border-radius:13px; background:var(--gold); color:#14171C; } #quickAccessBar .qa-plus svg{ width:19px; height:19px; stroke-width:2.6; } #quickAccessBar #qaQuickBtn{ color:var(--text); }
+  #quickSheet{ position:fixed; inset:0; z-index:900; background:rgba(0,0,0,.6); display:none; align-items:flex-end; justify-content:center; } #quickSheet.open{ display:flex; } .q-sheet{ width:100%; max-width:560px; height:88vh; height:88dvh; display:flex; flex-direction:column; background:var(--surface); border-radius:18px 18px 0 0; padding:14px 16px 0; } @media (min-width:901px){ #quickSheet{ align-items:center; } .q-sheet{ height:auto; max-height:86vh; min-height:60vh; border-radius:18px; } }
+  @media (prefers-reduced-motion:no-preference){ #quickSheet.open .q-sheet{ animation:qUp .2s ease-out; } @keyframes qUp{ from{ transform:translateY(40px); opacity:.4; } } }
+  .q-head{ display:flex; align-items:center; gap:6px; margin-bottom:12px; } #quickSum{ flex:1; min-width:0; display:flex; justify-content:space-between; gap:6px; } #quickSum b{ display:block; font-size:17px; font-variant-numeric:tabular-nums; line-height:1.2; } #quickSum i{ font-style:normal; font-weight:400; font-size:12px; color:var(--text-dim); } #quickSum small{ font-size:12px; color:var(--text-dim); }
+  .q-x{ flex:0 0 44px; height:44px; background:none; border:none; color:var(--text-dim); font-size:24px; line-height:1; cursor:pointer; } #quickBody{ flex:1; overflow-y:auto; overscroll-behavior:contain; padding:14px 0 calc(24px + env(safe-area-inset-bottom)); }
+  #quickSheet input, #quickSheet select{ width:100%; min-height:48px; padding:10px 12px; font-size:16px; font-family:var(--font-body); color:var(--text); background:var(--surface2); border:1px solid var(--line); border-radius:8px; box-sizing:border-box; } #quickUndo:not(:empty){ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; padding:4px 4px 4px 12px; border-radius:8px; background:var(--surface2); font-size:14px; } #quickUndo button{ min-height:40px; padding:0 14px; background:none; border:none; color:var(--gold); font-weight:600; font-size:14px; cursor:pointer; }
+  .q-h{ font-size:14px; font-weight:600; color:var(--text-dim); margin:18px 0 2px; } .q-item{ display:flex; align-items:center; gap:8px; width:100%; min-height:58px; padding:6px 0; background:none; border:none; border-bottom:1px solid var(--line); color:var(--text); text-align:left; font-family:var(--font-body); } button.q-item{ cursor:pointer; justify-content:space-between; } .q-item b{ display:block; font-size:15px; font-weight:600; overflow-wrap:anywhere; } .q-item small{ font-size:13px; color:var(--text-dim); } .q-item em{ font-style:normal; font-size:15px; } .q-main{ flex:1; min-width:0; background:none; border:none; padding:6px 0; color:var(--text); text-align:left; font-family:var(--font-body); } button.q-main{ cursor:pointer; }
+  .q-plus{ flex:0 0 44px; height:44px; border-radius:50%; border:1px solid var(--gold); background:none; color:var(--gold); font-size:24px; line-height:1; cursor:pointer; } .q-amt{ flex:0 0 74px; text-align:center; } #quickSheet .q-amt input{ min-height:40px; padding:4px; text-align:center; } .q-form{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; } .q-form label{ font-size:13px; color:var(--text-dim); } .q-pick{ margin-top:14px; } .q-pick > b{ display:block; font-size:17px; } .q-pick > small{ font-size:13.5px; color:var(--text-dim); } .q-inline{ display:flex; gap:8px; } .q-inline button{ flex:0 0 auto; } #quickSheet details{ margin-top:16px; }
+  #quickSheet .btn-primary, #quickSheet .ghost{ min-height:46px; padding:10px 16px; border-radius:8px; font-family:var(--font-body); font-size:15px; font-weight:600; text-transform:none; letter-spacing:0; cursor:pointer; } #quickSheet .btn-primary{ background:var(--gold); border:none; color:#14171C; } #quickSheet .ghost{ background:none; border:1px solid var(--line); color:var(--text); } #quickSheet #quickUndo button{ text-transform:none; letter-spacing:0; font-family:var(--font-body); } #quickSheet #quickTabs button{ transition:none; } #quickSheet .sub{ font-size:14px; color:var(--text-dim); margin:4px 0 14px; } #quickSheet h4{ font-size:18px; margin:0; }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
@@ -444,9 +455,32 @@
   <button id="qaHomeBtn" data-nav="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button id="qaBodyBtn" data-nav="body"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M5 10.5c4.5 1.6 9.500 1.600 14 0M9.500 11.500V21M14.500 11.500V21M9.500 16h5"/></svg>Body</button>
   <button id="qaLogFoodBtn" data-nav="nutrition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 12.500V21M17.500 21v-7H15V7c0-2.500 1-4 2.500-4z"/></svg>Food</button>
+  <button id="qaQuickBtn" data-quick="food" aria-label="Quick log"><span class="qa-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Log</button>
   <button id="qaTrainBtn" data-nav="training"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 7v10M17.500 7v10M3.500 9.500v5M20.500 9.500v5M6.500 12h11"/></svg><span id="qaTrainLabel">Train</span></button>
   <button id="qaProgressBtn" data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M4 15l5-5 4 3 7-8"/></svg>Progress</button>
 </nav>
+
+<div id="quickSheet"><div class="q-sheet" role="dialog" aria-modal="true" aria-label="Quick log">
+  <div class="q-head"><div id="quickSum"></div><button data-q="close" class="q-x" aria-label="Close">&times;</button></div>
+  <div class="toggle-group" id="quickTabs"><button data-tab="food">Food</button><button data-tab="burn">Burned</button><button data-tab="workout">Workout</button></div>
+  <div id="quickUndo" aria-live="polite"></div>
+  <div id="quickBody">
+    <div id="quick-food">
+      <input type="search" id="quickSearch" placeholder="Search foods" aria-label="Search foods" autocomplete="off">
+      <div id="quickList"></div>
+      <details class="fold-d"><summary>Enter calories and macros</summary>
+        <input type="text" id="qmName" placeholder="Name (optional)" aria-label="Name">
+        <div class="q-form q4"><label>Protein<input type="number" inputmode="decimal" id="qmP" min="0"></label><label>Carbs<input type="number" inputmode="decimal" id="qmC" min="0"></label><label>Fat<input type="number" inputmode="decimal" id="qmF" min="0"></label><label>Calories<input type="number" inputmode="decimal" id="qmK" min="0" placeholder="auto"></label></div>
+        <p class="hint">Leave calories blank to work them out from the macros.</p><p class="hint" id="qmMsg" style="color:var(--red);"></p><button class="btn-primary" data-q="addmacros" style="width:100%;">Add</button></details>
+      <div id="quickToday"></div>
+      <button class="ghost" data-q="gofood" style="width:100%; margin-top:14px;">Open full food log</button>
+    </div>
+    <div id="quick-burn">
+      <div class="field"><label for="quickWatch">Active calories on your watch today <span class="unit">kcal</span></label><div class="q-inline"><input type="number" inputmode="numeric" id="quickWatch" min="0" step="10" placeholder="0"><button class="btn-primary" data-q="setwatch">Save</button></div><div class="hint">Enter the total showing now. It replaces the last number you typed. <b id="quickWatchMsg" style="color:var(--teal);"></b></div></div>
+      <div id="quickBurnInfo"></div>
+    </div>
+    <div id="quick-workout"></div>
+  </div></div></div>
 
 <div class="shell">
   <header class="topbar">
@@ -9507,6 +9541,20 @@ function computeDaysSinceLastWorkout(){
   const gapMs = Date.now() - mostRecent.ts;
   return Math.floor(gapMs/86400000);
 }
+// Time off that a lift hasn't been eased back in from yet. A break only ends for the lifts you've actually done since:
+// the first workout back doesn't make next day's lifts any fresher. Looks at every gap between lifting sessions (and the
+// one running up to now) and returns the longest one this lift has sat out: { days, returned } or null.
+function trainingDayStamps(){ return loadSessions().filter(s=>s.type==='Weightlifting'||!s.type).map(s=>s.ts).sort((a,b)=>a-b); }
+function breakAffecting(lastDoneTs){
+  const t=trainingDayStamps(); if(!t.length) return null;
+  const pts=[...t,Date.now()]; let best=null;
+  for(let i=1;i<pts.length;i++){ const end=pts[i]; if(end<=lastDoneTs) continue; const from=lastDoneTs-pts[i-1]>43200000?lastDoneTs:pts[i-1], days=Math.floor((end-from)/86400000); if(!best||days>=best.days) best={days, returned:i<pts.length-1}; }
+  return best;
+}
+// The latest break of two weeks or more, if you've already trained since: { days, workouts } where workouts = sessions since.
+function recentReturn(){
+  const t=trainingDayStamps(); for(let i=t.length-1;i>0;i--){ const days=Math.floor((t[i]-t[i-1])/86400000); if(days>=14) return Date.now()-t[i]<21*86400000 ? {days, workouts:t.length-i, since:t[i]} : null; } return null;
+}
 function suggestProgressionCore(coachKey, exerciseName, target, displayUnit){
   const effectiveUnit = displayUnit || S.unit;
   const result = suggestProgressionInner(coachKey, exerciseName, target, effectiveUnit);
@@ -9529,12 +9577,13 @@ function suggestProgressionCore(coachKey, exerciseName, target, displayUnit){
   // (21 days off this lift ~ a 14-day general layoff), and the bigger of the two wins.
   const exLastTs = lifts.length ? Math.max(...lifts.map(l=>l.ts||0)) : 0;
   const exGapDays = exLastTs ? Math.floor((Date.now()-exLastTs)/86400000) : null;
-  const generalGap = computeDaysSinceLastWorkout();
-  let layoffDays = generalGap, layoffScope = 'any';
+  const brk = exLastTs ? breakAffecting(exLastTs) : null, generalGap = brk ? brk.days : null;
+  let layoffDays = generalGap, layoffScope = brk && brk.returned ? 'returned' : 'any';
   if(exGapDays!=null && Math.round(exGapDays*2/3) > (generalGap||0)){ layoffDays = Math.round(exGapDays*2/3); layoffScope = 'exercise'; }
   const layoffFactor = (layoffDays==null || layoffDays<14) ? 1 : layoffDays>=35 ? 0.85 : layoffDays>=21 ? 0.90 : 0.95;
   const layoffLead = layoffScope==='exercise'
     ? `You haven't done this exercise in ${exGapDays} days (~${Math.round(exGapDays/7)} weeks)`
+    : layoffScope==='returned' ? `You just came back from ${generalGap} days off (~${Math.round(generalGap/7)} week${Math.round(generalGap/7)===1?'':'s'}) and haven't done this lift since`
     : `It's been ${generalGap} days (~${Math.round(generalGap/7)} week${Math.round(generalGap/7)===1?'':'s'}) since your last logged workout`;
   // Bodyweight exercises with no history of added weight: coach reps only, not a weight to add — the
   // "weight" field the lift log tracks for these is the added-weight portion (see finishSession), so if
@@ -9586,7 +9635,8 @@ function suggestProgressionCore(coachKey, exerciseName, target, displayUnit){
     const mostRecent = lifts[lifts.length-1];
     const before = lifts[lifts.length-2];
     if(mostRecent.weight!=null && before.weight!=null && mostRecent.weight < before.weight*0.98){
-      result.text = `Heads up: your last session on this was lighter than the one before it (${before.weight}${wtU} → ${mostRecent.weight}${wtU}) — could be fatigue, recovery, or just an off day. ${result.text}`;
+      const off = Math.floor(((mostRecent.ts||0)-(before.ts||0))/86400000);
+      result.text = off>=14 ? `Your last session on this was a lighter one after ${off} days away from it, as planned. ${result.text}` : `Heads up: your last session on this was lighter than the one before it (${before.weight}${wtU} → ${mostRecent.weight}${wtU}) — could be fatigue, recovery, or just an off day. ${result.text}`;
     }
   }
   // Target RIR per coaching style — how close to failure a set should actually be, not just the
@@ -9627,7 +9677,7 @@ function suggestProgressionCore(coachKey, exerciseName, target, displayUnit){
     const adjustedWeight = Math.max(equipInc, roundToIncrement(result.weight*cutFactor, equipInc));
     if(adjustedWeight < result.weight){
       const weeks = Math.round(daysSinceLastWorkout/7);
-      result.text = `${layoffLead} — starting lighter today is the sane move, not a step back. ${result.text} Given the layoff, aim for ${adjustedWeight}${wtU} instead today, and reassess from there.`;
+      result.text = `${layoffLead}, so start lighter: ${adjustedWeight}${wtU} today. Build back up from there based on how it feels. (Without the break it would have been: ${result.text})`;
       result.weight = adjustedWeight;
     }
   }
@@ -10830,7 +10880,12 @@ function renderLayoffBanner(){
   const div = $('layoff-banner');
   if(!div) return;
   const days = computeDaysSinceLastWorkout();
-  if(days==null || days<14){ div.innerHTML = ''; return; }
+  if(days==null || days<14){
+    const r = recentReturn(), done = r ? new Set(loadLifts().filter(l=>l.ts>=r.since).map(l=>l.exercise.toLowerCase())) : null;
+    const left = r && activeSession ? activeSession.exercises.filter(ex=>!done.has(ex.name.toLowerCase()) && loadLifts().some(l=>l.exercise.toLowerCase()===ex.name.toLowerCase())) : [];
+    div.innerHTML = left.length ? `<div class="note" style="border-left-color:var(--gold); margin-bottom:14px;"><b>Still easing back in after ${r.days} days off.</b> ${left.length===activeSession.exercises.length?'You haven\'t done any of today\'s lifts since the break':`You haven't done ${left.length} of today's ${activeSession.exercises.length} lifts since the break`}, so ${left.length===1?'its suggestion is':'their suggestions are'} scaled down the same way your first day back was.</div>` : '';
+    return;
+  }
   const weeks = Math.round(days/7);
   let tone, detail;
   if(days>=35){
@@ -12112,26 +12167,9 @@ function renderHome(){
   const div=$('home-dash'); if(!div) return;
   const wtU=S.unit==='imperial'?'lb':'kg', today=todayDateString();
   const t=computeTodayTargetsWithAdjustment();
-  let food;
-  if(!t) food=`<div class="card"><h4>Start with your measurements</h4><p class="sub">Height, weight, neck and waist are enough to get calorie targets and body fat.</p><button class="btn-primary" data-home="measure">Enter measurements</button></div>`;
-  else {
-    const eaten=sumEntries(loadFoodLog()[today]||[]), left=t.cals-eaten.cals;
-    const mac=(l,v,g)=>`<div>${l}<br><b>${Math.round(v)}</b> / ${Math.round(g)}g<div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,g>0?v/g*100:0)}%;"></div></div></div>`;
-    food=`<div class="card"><div class="home-row"><h4>Food</h4><span class="sub" style="margin:0;">${Math.round(eaten.cals)} of ${Math.round(t.cals)} kcal</span></div>
-      <div class="home-big">${Math.abs(Math.round(left))} <small>kcal ${left>=0?'left':'over'}</small></div>
-      <div class="home-mac">${mac('Protein',eaten.protein,t.protein)}${mac('Fat',eaten.fat,t.fat)}${mac('Carbs',eaten.carbs,t.carbs)}</div>
-      ${zeroActivityNote(t)}
-      <div class="btn-row"><button class="btn-primary" data-home="food">Log food</button><button class="ghost" data-home="activity">Add activity</button></div></div>`;
-  }
-  const day=todayDayName(), plan=weeklyProgram[day], done=loadSessions().filter(s=>s.date===today);
-  const lifted=done.find(s=>s.type!=='Rest'), rested=done.find(s=>s.type==='Rest');
-  let head,body,btn='Open workout';
-  if(activeSession){ head='Workout in progress'; body='Pick up where you left off.'; btn='Continue workout'; }
-  else if(lifted){ head='Workout done'; body=`${lifted.durationMin} min, ${lifted.exerciseCount} exercise${lifted.exerciseCount===1?'':'s'}, about ${lifted.calories} kcal.`; btn='Open training'; }
-  else if(plan && plan.rest){ head='Rest day'; body=rested?'Logged.':'Nothing scheduled today.'; btn='Open training'; }
-  else if(plan && plan.exercises && plan.exercises.length){ head=plan.name||'Workout'; const n=plan.exercises.map(e=>e.name); body=n.slice(0,3).join(', ')+(n.length>3?` and ${n.length-3} more`:''); btn='Go to workout'; }
-  else { head='No program yet'; body='Pick a coach and generate a week, or build your own.'; btn='Set up a program'; }
-  const train=`<div class="card"><h4>${head}</h4><p class="sub">${body}</p><button class="btn-primary" data-home="${btn==='Set up a program'?'program':'train'}" style="width:100%;">${btn}</button></div>`;
+  let top;
+  if(!t) top=`<div class="card"><h4>Start with your measurements</h4><p class="sub">Height, weight, neck and waist are enough to get calorie targets and body fat.</p><button class="btn-primary" data-home="measure">Enter measurements</button></div>`;
+  else top=quickWidget();
   const wi=loadDailyWeighIns(), w=wi[today], days=Object.keys(wi).sort();
   const last7=days.filter(d=> (new Date(today+'T00:00:00')-new Date(d+'T00:00:00'))/86400000<7).map(d=>wi[d]);
   const avg=last7.length?last7.reduce((a,b)=>a+b,0)/last7.length:null;
@@ -12141,7 +12179,7 @@ function renderHome(){
       :`<div class="btn-row" style="margin-top:6px;"><div class="field" style="flex:1; margin:0;"><input type="number" inputmode="decimal" step="0.1" id="homeWeighIn" aria-label="Today's weight in ${wtU}" placeholder="Today's weight (${wtU})"></div><button class="btn-primary" data-home="weigh" style="flex:0 0 auto;">Save</button></div>`}
     <div class="btn-row" style="margin-top:10px;"><button class="ghost" data-home="sleep">${slp!=null?`Sleep: ${slp} h`:'Log sleep'}</button><button class="ghost" data-home="measure">Measurements</button></div></div>`;
   const wasIn=$('homeWeighIn'), hadFocus=wasIn && document.activeElement===wasIn, keep=wasIn && wasIn.value ? wasIn.value : null;
-  div.innerHTML=food+train+weigh;
+  div.innerHTML=top+weigh;
   if(keep!=null){ const el=$('homeWeighIn'); if(el){ el.value=keep; if(hadFocus) el.focus(); } }
 }
 // With no activity entered, the target covers resting burn only — say so instead of letting it look like a full-day number.
@@ -12163,6 +12201,131 @@ document.addEventListener('click', e=>{
   else if(go==='typical'){ const v=typicalActivityCals(); if(v){ $('todayActivityCals').value=Math.round(v); markActivityCalsSetToday(); renderAll(); } }
   else if(go==='weigh'){ const v=$('homeWeighIn').value; if(parseFloat(v)>0){ $('dailyWeighInInput').value=v; logDailyWeighIn(); renderHome(); } }
 });
+
+/* ============================================================
+   QUICK LOG: the Today widget on Home, and a sheet that opens from any screen
+============================================================ */
+let quickTab='food', quickPick=null, quickRows=[], quickUndo=null, quickOpen=false;
+const qEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function quickNumbers(){
+  const today=todayDateString(), t=computeTodayTargetsWithAdjustment(), eaten=sumEntries(loadFoodLog()[today]||[]), b=computeWatchVsWeightliftingSplit();
+  return { t, eaten, b, active:b.watchPortion+b.workoutCals, counted:creditedActivity(b.activityInput), rmr:rmrKcal() };
+}
+function quickRing(eaten,target){
+  const p=target>0?Math.min(1,eaten/target):0, left=target-eaten, c=2*Math.PI*42;
+  return `<svg class="q-ring" viewBox="0 0 100 100" role="img" aria-label="${Math.round(eaten)} of ${Math.round(target)} calories eaten"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/>${p>0?`<circle cx="50" cy="50" r="42" fill="none" stroke="${left<-0.5?'var(--red)':'var(--gold)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(p*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="51" text-anchor="middle" font-size="21" font-weight="700" fill="var(--text)">${Math.abs(Math.round(left)).toLocaleString()}</text><text x="50" y="66" text-anchor="middle" font-size="11" fill="var(--text-dim)">kcal ${left>=-0.5?'left':'over'}</text></svg>`;
+}
+function quickMacros(eaten,t){
+  return [['Protein','protein','var(--teal)'],['Carbs','carbs','var(--gold)'],['Fat','fat','#D9A98A']].map(([l,k,c])=>`<div class="q-mac"><span>${l}</span><b>${Math.round(eaten[k])}<small> / ${Math.round(t[k])} g</small></b><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,t[k]>0?eaten[k]/t[k]*100:0)}%; background:${c};"></div></div></div>`).join('');
+}
+function quickBurnLine(n){
+  if(!n.active) return 'Nothing entered yet';
+  const parts=[]; if(n.b.watchPortion) parts.push(`${Math.round(n.b.watchPortion)} watch`); if(n.b.workoutCals) parts.push(`${Math.round(n.b.workoutCals)} lifting`);
+  return parts.join(' + ');
+}
+function quickWorkoutState(){
+  const today=todayDateString(), plan=weeklyProgram[todayDayName()], done=loadSessions().filter(s=>s.date===today), lifted=done.find(s=>s.type!=='Rest');
+  if(activeSession) return { head:'Workout in progress', body:'Pick up where you left off.', btn:'Continue workout', go:'train' };
+  if(lifted) return { head:'Workout done', body:`${lifted.durationMin} min, ${lifted.exerciseCount} exercise${lifted.exerciseCount===1?'':'s'}, about ${lifted.calories} kcal`, btn:'Open workouts', go:'train' };
+  if(plan && plan.rest) return { head:'Rest day', body:done.length?'Logged':'Nothing scheduled today', btn:'Open workouts', go:'train' };
+  if(plan && plan.exercises && plan.exercises.length){ const n=plan.exercises.map(e=>e.name); return { head:plan.name||'Workout', body:n.slice(0,3).join(', ')+(n.length>3?` and ${n.length-3} more`:''), btn:'Log workout', go:'train' }; }
+  return { head:'No program yet', body:'Pick a coach and generate a week, or build your own.', btn:'Set up a program', go:'program' };
+}
+function quickWidget(){
+  const n=quickNumbers(), w=quickWorkoutState();
+  return `<div class="card" id="todayWidget"><div class="q-top">${quickRing(n.eaten.cals,n.t.cals)}<div class="q-macs">${quickMacros(n.eaten,n.t)}</div></div>
+    <p class="q-sub">${Math.round(n.eaten.cals).toLocaleString()} of ${Math.round(n.t.cals).toLocaleString()} kcal eaten</p>
+    ${zeroActivityNote(n.t)}
+    <button class="q-row" data-quick="burn"><span><small>Active calories burned</small><b>${Math.round(n.active).toLocaleString()} kcal</b><small>${quickBurnLine(n)}</small></span><i>${n.active?'Edit':'Add'}</i></button>
+    <button class="q-row" data-quick="workout"><span><small>Today's workout</small><b>${qEsc(w.head)}</b><small>${qEsc(w.body)}</small></span><i>Open</i></button>
+    <div class="btn-row"><button class="btn-primary" data-quick="food">Log food</button><button class="btn-primary" data-home="${w.go}">${w.btn}</button></div></div>`;
+}
+
+// ---- sheet
+function openQuick(tab){
+  quickTab=tab||'food'; quickPick=null; quickUndo=null; $('quickSearch').value='';
+  if(!quickOpen){ quickOpen=true; $('quickSheet').classList.add('open'); document.body.style.overflow='hidden'; try{ history.pushState({quick:1},''); }catch(e){} }
+  renderQuick(); $('quickBody').scrollTop=0;
+}
+function hideQuick(){ quickOpen=false; $('quickSheet').classList.remove('open'); document.body.style.overflow=''; }
+function closeQuick(){ if(!quickOpen) return; hideQuick(); try{ if(history.state && history.state.quick) history.back(); }catch(e){} }
+window.addEventListener('popstate',()=>{ if(quickOpen) hideQuick(); }); // the phone's back button closes the sheet
+function quickChanged(){ renderAll(); if($('tab-foodlog').classList.contains('active')) renderFoodLogAll(); renderHome(); renderQuick(); }
+
+function recentFoods(){ // distinct foods from the last 30 days, most often logged first, each with the portion used last time
+  const log=loadFoodLog(), m=new Map(), from=todayDateStringFor(new Date(Date.now()-30*86400000));
+  Object.keys(log).filter(d=>d>=from).sort().forEach(d=>(log[d]||[]).forEach(e=>{ const r=m.get(e.name)||{n:0}; r.n++; r.e=e; r.d=d; m.set(e.name,r); }));
+  return [...m.values()].sort((a,b)=>b.n-a.n||(a.d<b.d?1:-1)).slice(0,12).map(r=>r.e);
+}
+const quickAmount=e=>e.loggedAmount&&e.loggedUnit&&e.loggedUnit!=='serving' ? `${round(e.loggedAmount,2)} ${(unitLabels[e.loggedUnit]||e.loggedUnit).toLowerCase()}` : `${round(e.servings,2)} serving${e.servings===1?'':'s'}`;
+function quickAdd(entry){
+  const log=loadFoodLog(), d=todayDateString(); (log[d]=log[d]||[]).push({...entry, ts:Date.now()}); saveFoodLog(log);
+  quickUndo={name:entry.name, cals:entry.cals, i:log[d].length-1}; quickPick=null; $('quickSearch').value=''; quickChanged();
+}
+function renderQuickList(){
+  const q=$('quickSearch').value.trim().toLowerCase(), box=$('quickList');
+  if(quickPick){ const f=quickPick.food, units=unitsAvailableFor(f).filter(u=>f.grams||!WEIGHT_UNITS_TO_GRAMS[u]);
+    box.innerHTML=`<div class="q-pick"><b>${qEsc(f.name)}</b><small>${qEsc(describeServing(f))}</small><div class="q-form"><label>Amount<input type="number" inputmode="decimal" step="0.25" min="0" id="quickAmt" value="${quickPick.amt}"></label><label>Unit<select id="quickUnit">${units.map(u=>`<option value="${u}"${u===quickPick.unit?' selected':''}>${unitLabels[u]}</option>`).join('')}</select></label></div><p class="q-sub" id="quickPrev"></p><div class="btn-row"><button class="ghost" data-q="unpick">Back</button><button class="btn-primary" data-q="addpick">Add</button></div></div>`; quickPreview(); return; }
+  if(q){ const words=q.split(/\s+/); quickRows=allFoodEntries().filter(f=>{ const n=f.name.toLowerCase(); return words.every(w=>n.includes(w)); }).slice(0,25);
+    box.innerHTML=quickRows.length?quickRows.map((f,i)=>`<button class="q-item" data-q="pick" data-i="${i}"><span><b>${qEsc(f.name)}</b><small>${qEsc(describeServing(f))}, P ${Math.round(f.protein)} C ${Math.round(f.carbs)} F ${Math.round(f.fat)}</small></span><em>${Math.round(f.cals)}</em></button>`).join(''):`<p class="sub">No match. Use "Enter calories and macros" below, or add it under My Foods.</p>`; return; }
+  quickRows=recentFoods();
+  box.innerHTML=quickRows.length?`<p class="q-h">Your usuals</p>`+quickRows.map((e,i)=>`<div class="q-item"><button class="q-main" data-q="again" data-i="${i}"><b>${qEsc(e.name)}</b><small>${quickAmount(e)}, ${Math.round(e.cals)} kcal, P ${Math.round(e.protein)}</small></button><button class="q-plus" data-q="repeat" data-i="${i}" aria-label="Add ${qEsc(e.name)}, ${quickAmount(e)}">+</button></div>`).join(''):'<p class="sub">Foods you log will show up here so you can add them again in one tap.</p>';
+}
+function quickPickEntry(){ const f=quickPick.food, amt=parseFloat($('quickAmt').value)||0, unit=$('quickUnit').value, s=convertToServings(f,amt,unit); return s>0?{ name:f.name, servings:+s.toFixed(3), cals:f.cals*s, protein:f.protein*s, fat:f.fat*s, carbs:f.carbs*s, loggedAmount:amt, loggedUnit:unit }:null; }
+function quickPreview(){ const e=quickPickEntry(); $('quickPrev').textContent=e?`${Math.round(e.cals)} kcal, protein ${Math.round(e.protein)} g, carbs ${Math.round(e.carbs)} g, fat ${Math.round(e.fat)} g`:'Enter an amount.'; }
+function renderQuick(){
+  if(!quickOpen) return; const n=quickNumbers(), today=todayDateString();
+  document.querySelectorAll('#quickTabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===quickTab));
+  ['food','burn','workout'].forEach(k=>{ $('quick-'+k).style.display=k===quickTab?'block':'none'; });
+  $('quickSum').innerHTML=n.t?`<div><b>${Math.abs(Math.round(n.t.cals-n.eaten.cals)).toLocaleString()}</b><small>kcal ${n.t.cals-n.eaten.cals>=-0.5?'left':'over'}</small></div><div><b>${Math.round(n.eaten.protein)}<i>/${Math.round(n.t.protein)}</i></b><small>protein</small></div><div><b>${Math.round(n.eaten.carbs)}<i>/${Math.round(n.t.carbs)}</i></b><small>carbs</small></div><div><b>${Math.round(n.eaten.fat)}<i>/${Math.round(n.t.fat)}</i></b><small>fat</small></div><div><b>${Math.round(n.active).toLocaleString()}</b><small>burned</small></div>`
+    :`<div><b>${Math.round(n.eaten.cals)}</b><small>kcal eaten</small></div><div><b>${Math.round(n.active)}</b><small>burned</small></div>`;
+  $('quickUndo').innerHTML=quickUndo?`<span>Added ${qEsc(quickUndo.name)}, ${Math.round(quickUndo.cals)} kcal</span><button data-q="undo">Undo</button>`:'';
+  if(quickTab==='food'){
+    renderQuickList();
+    const list=loadFoodLog()[today]||[];
+    $('quickToday').innerHTML=list.length?`<p class="q-h">Logged today</p>`+list.map((e,i)=>`<div class="q-item"><span class="q-main"><b>${qEsc(e.name)}</b><small>${Math.round(e.cals)} kcal, P ${Math.round(e.protein)} C ${Math.round(e.carbs)} F ${Math.round(e.fat)}</small></span><label class="q-amt"><input type="number" inputmode="decimal" min="0" step="0.25" data-qamt="${i}" value="${round(e.loggedAmount!=null?e.loggedAmount:e.servings,2)}" aria-label="Amount of ${qEsc(e.name)}"><small>${e.loggedUnit&&e.loggedUnit!=='serving'?(unitLabels[e.loggedUnit]||e.loggedUnit).toLowerCase():'servings'}</small></label><button class="q-x" data-q="del" data-i="${i}" aria-label="Remove ${qEsc(e.name)}">&times;</button></div>`).join(''):'';
+  } else if(quickTab==='burn'){
+    const typ=typicalActivityCals(), un=n.b.workoutCals>0&&!n.b.alreadyAdded, on=localStorage.getItem('physiqueLab.adjustMacrosForActivity.v1')!=='false';
+    if(document.activeElement!==$('quickWatch')) $('quickWatch').value=n.b.watchPortion?Math.round(n.b.watchPortion):'';
+    $('quickBurnInfo').innerHTML=`<table class="full-table"><tbody><tr><td>Watch or activity app</td><td class="num">${Math.round(n.b.watchPortion)}</td></tr><tr><td>Lifting, from your workout log</td><td class="num">${Math.round(n.b.workoutCals)}</td></tr><tr><td><b>Active calories</b></td><td class="num"><b>${Math.round(n.active)}</b></td></tr>${n.rmr!==null?`<tr><td>Resting burn, full day</td><td class="num">${Math.round(n.rmr)}</td></tr>`:''}</tbody></table>
+      ${un?`<div class="note">Your workout's ${Math.round(n.b.workoutCals)} kcal isn't in today's calorie target yet. Skip this if your watch already counted it.<button class="ghost" data-q="fold" style="display:block; margin-top:8px;">Add it to my target</button></div>`:''}
+      <p class="hint">${on?`${Math.round(n.counted)} kcal of this counts toward today's target, after your ${Math.round(getActivityDiscount()*100)}% discount for watch error.`:'Activity isn\u2019t added to your calorie target right now. You can turn that on in the Food Log.'}</p>
+      ${typ&&!n.b.watchPortion&&!n.b.alreadyAdded?`<button class="ghost" data-q="typical">Use my recent average, ${Math.round(typ)} kcal</button>`:''}`;
+  } else {
+    const w=quickWorkoutState(), last=loadSessions().filter(s=>s.type!=='Rest'&&s.date!==today).sort((a,b)=>b.ts-a.ts)[0];
+    $('quick-workout').innerHTML=`<h4 style="margin-bottom:4px;">${qEsc(w.head)}</h4><p class="sub">${qEsc(w.body)}</p><button class="btn-primary" data-q="go" data-go="${w.go}" style="width:100%;">${w.btn}</button>
+      <div class="btn-row" style="margin-top:10px;"><button class="ghost" data-q="go" data-go="program">Edit program</button><button class="ghost" data-q="go" data-go="history">Past workouts</button></div>
+      ${last?`<p class="hint" style="margin-top:12px;">Last workout: ${shortDate(last.date)}, ${last.durationMin} min, ${last.exerciseCount} exercise${last.exerciseCount===1?'':'s'}.</p>`:''}`;
+  }
+}
+function setWatchCalories(v){ const {weightliftingPortion,alreadyAdded}=computeWatchVsWeightliftingSplit(); $('todayActivityCals').value=v+(alreadyAdded?weightliftingPortion:0); markActivityCalsSetToday(); }
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-quick]'); if(o){ openQuick(o.dataset.quick); return; }
+  if(e.target.id==='quickSheet'){ closeQuick(); return; }
+  const t=e.target.closest('#quickTabs button'); if(t){ quickTab=t.dataset.tab; quickPick=null; quickUndo=null; renderQuick(); return; }
+  const b=e.target.closest('#quickSheet [data-q]'); if(!b) return; const a=b.dataset.q, i=+b.dataset.i;
+  if(a==='close') closeQuick();
+  else if(a==='gofood'){ closeQuick(); viewedLogDate=todayDateString(); switchGroup('nutrition','foodlog'); renderFoodLogAll(); }
+  else if(a==='pick'){ quickPick={food:quickRows[i],amt:1,unit:'serving'}; renderQuickList(); }
+  else if(a==='again'){ const r=quickRows[i], f=findFood(r.name); if(f) quickPick={food:f,amt:round(r.loggedAmount!=null?r.loggedAmount:r.servings,2),unit:r.loggedUnit||'serving'}; else { quickAdd(r); return; } renderQuickList(); }
+  else if(a==='repeat'){ const {ts,...r}=quickRows[i]; quickAdd(r); }
+  else if(a==='unpick'){ quickPick=null; renderQuickList(); }
+  else if(a==='addpick'){ const r=quickPickEntry(); if(r) quickAdd(r); }
+  else if(a==='addmacros'){ const g=id=>Math.max(0,parseFloat($(id).value)||0), p=g('qmP'), c=g('qmC'), f=g('qmF'), k=g('qmK')||p*4+c*4+f*9; if(!(k>0)) { $('qmMsg').textContent='Enter calories or at least one macro.'; return; }
+    const nm=$('qmName').value.trim()||'Quick entry'; ['qmName','qmK','qmP','qmC','qmF'].forEach(x=>$(x).value=''); $('qmMsg').textContent=''; quickAdd({name:nm,servings:1,cals:k,protein:p,fat:f,carbs:c}); $('quickBody').scrollTop=0; }
+  else if(a==='del'||a==='undo'){ const log=loadFoodLog(), d=todayDateString(), at=a==='undo'?quickUndo.i:i; if(log[d]){ log[d].splice(at,1); saveFoodLog(log); } quickUndo=null; quickChanged(); }
+  else if(a==='setwatch'){ const v=parseFloat($('quickWatch').value); if($('quickWatch').value.trim()!==''&&!(v>=0)) return; setWatchCalories(v||0); $('quickWatch').blur(); quickChanged(); $('quickWatchMsg').textContent='Saved'; setTimeout(()=>{ $('quickWatchMsg').textContent=''; },1800); }
+  else if(a==='typical'){ setWatchCalories(Math.round(typicalActivityCals()||0)); quickChanged(); }
+  else if(a==='fold'){ const d=todayDateString(), s=computeWatchVsWeightliftingSplit(); if(!s.alreadyAdded){ let fl={}; try{ fl=JSON.parse(localStorage.getItem('physiqueLab.workoutAddedToActivity.v1'))||{}; }catch(x){} $('todayActivityCals').value=s.activityInput+s.workoutCals; markActivityCalsSetToday(); fl[d]=true; try{ localStorage.setItem('physiqueLab.workoutAddedToActivity.v1',JSON.stringify(fl)); }catch(x){} } quickChanged(); }
+  else if(a==='go'){ const g=b.dataset.go; closeQuick(); if(g==='train') $('qaTrainBtn').click(); else if(g==='program') switchGroup('training','program'); else switchGroup('progress','calorieburn'); }
+});
+$('quickSearch').addEventListener('input',()=>{ quickPick=null; renderQuickList(); });
+$('quickSheet').addEventListener('input',e=>{ if(e.target.id==='quickAmt'||e.target.id==='quickUnit') quickPreview(); });
+$('quickSheet').addEventListener('change',e=>{ // changing the amount of something already logged scales its calories and macros
+  if(e.target.dataset.qamt==null) return; const v=parseFloat(e.target.value), log=loadFoodLog(), en=(log[todayDateString()]||[])[+e.target.dataset.qamt]; if(!en) return;
+  const old=en.loggedAmount!=null?en.loggedAmount:en.servings; if(v>0&&old>0){ const k=v/old; ['cals','protein','fat','carbs','servings'].forEach(f=>en[f]*=k); en.servings=+en.servings.toFixed(3); if(en.loggedAmount!=null) en.loggedAmount=v; saveFoodLog(log); quickUndo=null; } quickChanged();
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&quickOpen) closeQuick(); if(e.key==='Enter'&&e.target.id==='quickWatch') document.querySelector('[data-q="setwatch"]').click(); });
 
 // ---- collapsible cards: [heading starts with, open by default?, text shown beside the heading while closed]
 const foldMetas=[];
@@ -14425,6 +14588,9 @@ renderAll();
 // — jumps straight to a specific tab on load rather than always landing on Start Here.
 try{
   const jumpParam = new URLSearchParams(window.location.search).get('jump');
+  const quickMap = { quickfood:'food', quickburn:'burn', quickworkout:'workout' };
+  if(jumpParam) history.replaceState(null,'',location.pathname); // so a reload doesn't jump again
+  if(quickMap[jumpParam]) openQuick(quickMap[jumpParam]);
   const jumpMap = {
     foodlog: ['nutrition','foodlog'],
     live: ['training','live'],

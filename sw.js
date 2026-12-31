@@ -1,4 +1,4 @@
-const CACHE_NAME = 'physique-lab-v229';
+const CACHE_NAME = 'physique-lab-v230';
 const ASSETS = [
   './',
   './index.html',
