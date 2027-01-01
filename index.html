@@ -1598,6 +1598,8 @@
               </div>
             </div>
             <div class="hint" style="margin-top:-8px; margin-bottom:14px;">Adaptive adjusts the base rest above: longer for low-rep/heavy work, shorter for high-rep work, with a small additional bump as you move deeper into the session to account for accumulating fatigue.</div>
+            <label style="display:flex; align-items:center; gap:10px; min-height:44px; font-size:14px; cursor:pointer;"><input type="checkbox" class="liveNotifToggle" style="width:18px; height:18px; flex:0 0 auto;"> Live workout notification (phone and watch)</label>
+            <div class="hint" style="margin-bottom:14px;">Shows your current exercise, set, weight and rest countdown, with Skip and +30 sec buttons. <span class="liveNotifStatus" style="color:var(--teal);"></span></div>
 
             <label style="display:flex; align-items:center; gap:8px; margin-bottom:4px; cursor:pointer; font-size:13px;">
               <input type="checkbox" id="autoCalcMET" style="width:16px; height:16px; cursor:pointer;">
@@ -1883,7 +1885,9 @@
         </div>
 
         <div class="card">
-          <h4>Rest Timer Notifications</h4>
+          <h4>Workout Notifications</h4>
+          <label style="display:flex; align-items:center; gap:10px; min-height:44px; font-size:14px; cursor:pointer;"><input type="checkbox" class="liveNotifToggle" style="width:18px; height:18px; flex:0 0 auto;"> Live workout notification (phone and watch)</label>
+            <div class="hint" style="margin-bottom:14px;">Shows your current exercise, set, weight and rest countdown, with Skip and +30 sec buttons. <span class="liveNotifStatus" style="color:var(--teal);"></span></div>
           <p class="sub">Fires a real phone notification when a rest timer finishes, on top of the in-app beep — so you'll know even if your screen's off or you've switched apps. If your phone's paired with a smartwatch, Android/Wear OS mirrors notifications automatically, so this should reach your wrist too without anything extra to set up. One real limitation: if the phone's been locked and idle a while, Android can suspend the background tab and delay or skip the notification — this tends to work best with the screen on or the app in your recent-apps list, not buried in your pocket the whole rest period.</p>
           <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; margin-bottom:6px;">
             <input type="checkbox" id="restTimerNotifToggle" style="width:auto;"> Notify when rest timer finishes
@@ -10553,7 +10557,8 @@ function saveActiveSessionCache(){
   try{
     localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
       startTs: activeSession.startTs, exercises: activeSession.exercises, nextGroupId: activeSession.nextGroupId,
-      notes: $('sessionNotes') ? $('sessionNotes').value : (activeSession.notes||''), day: activeSession.day||null
+      notes: $('sessionNotes') ? $('sessionNotes').value : (activeSession.notes||''), day: activeSession.day||null,
+      restEndTs: activeSession.restEndTs||null, restTotalSec: activeSession.restTotalSec||null, restForGroupId: activeSession.restForGroupId!=null?activeSession.restForGroupId:null
     }));
   }catch(e){}
 }
@@ -10568,6 +10573,10 @@ function restoreActiveSessionFromCache(){
   $('sessionNotes').value = activeSession.notes||'';
   activeSession.sessionInterval = setInterval(updateSessionTimerDisplay, 1000);
   updateSessionTimerDisplay();
+  if(cached.restEndTs>Date.now()){ // the app was closed mid-rest: pick the timer back up
+    Object.assign(activeSession,{restEndTs:cached.restEndTs, restTotalSec:cached.restTotalSec, restForGroupId:cached.restForGroupId});
+    $('rest-timer-wrap').style.display='block'; activeSession.restInterval=setInterval(updateRestTimerDisplay,250);
+  }
   renderSessionExercises();
   renderCoachTips();
 }
@@ -10742,6 +10751,49 @@ function updateRestTimerNotifStatus(){
     toggle.checked = false;
   }
 }
+// ---- Live workout notification. The service worker (sw.js) owns the notification and counts the rest down, so it keeps
+// going when this page is throttled in the background. Phones mirror notifications to a paired watch.
+const LIVE_NOTIF_KEY = 'physiqueLab.liveWorkoutNotif.v1';
+let liveTimer = null, liveLast = 0;
+function liveNotifOn(){ try{ return localStorage.getItem(LIVE_NOTIF_KEY)==='1' && typeof Notification!=='undefined' && Notification.permission==='granted' && 'serviceWorker' in navigator; }catch(e){ return false; } }
+function liveNextSet(){ // the set coming up, with the weight and reps now showing on its card
+  const exs=activeSession.exercises, open=exs.filter(ex=>!ex.manuallyClosedOut && !(ex.targetSets!=null && ex.sets.length>=ex.targetSets));
+  if(!exs.length) return { name:'Workout started', line:'Add an exercise to begin.' };
+  if(!open.length) return { name:'All sets done', line:'Finish your workout to save it.', done:true };
+  const grp=open.filter(ex=>ex.groupId===open[0].groupId), ex=grp.reduce((m,e)=>e.sets.length<m.sets.length?e:m,grp[0]), i=exs.indexOf(ex);
+  const val=r=>{ const el=document.querySelector(`#session-exercises [data-role="${r}"][data-idx="${i}"]`); return el&&el.value!==''?parseFloat(el.value):null; };
+  const w=val('weight'), r=val('reps'), u=(ex.displayUnit||S.unit)==='imperial'?'lb':'kg', bw=isBodyweightExercise(ex.name), ru=repUnitFor(ex.name)==='sec'?' sec':' reps';
+  const load=bw?(w>0?`+${w} ${u}`:'bodyweight'):(w>0?`${w} ${u}`:''), target=r?`${r}${ru}`:(ex.repMin!=null?`${ex.repMin}-${ex.repMax}${ru}`:'');
+  return { name:`${ex.name}, set ${ex.sets.length+1}${ex.targetSets!=null?' of '+ex.targetSets:''}`, line:[load,target].filter(Boolean).join(' x ') };
+}
+function liveSend(m){ navigator.serviceWorker.ready.then(reg=>{ if(reg.active) reg.active.postMessage({live:m}); }).catch(()=>{}); }
+function liveSync(){ // batches the several redraws one tap causes
+  clearTimeout(liveTimer);
+  liveTimer=setTimeout(()=>{
+    if(!liveNotifOn()) return; liveLast=Date.now();
+    if(!activeSession){ liveSend({clear:true}); return; }
+    const end=activeSession.restEndTs; const nx=liveNextSet(); liveSend({ ...nx, restEnd:!nx.done&&end>Date.now()?end:null });
+  },200);
+}
+setInterval(()=>{ if(activeSession && activeSession.restEndTs>Date.now() && Date.now()-liveLast>20000) liveSync(); },5000); // restarts the countdown if Android stopped the worker
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ // buttons on the notification
+  const a=e.data && e.data.liveAction; if(!a || !activeSession) return;
+  if(a==='skip'){ if(activeSession.restEndTs===e.data.restEnd) skipRestTimer(); }
+  else if(a==='add' && activeSession.restEndTs && activeSession.restEndTs<e.data.restEnd){ activeSession.restTotalSec+=(e.data.restEnd-activeSession.restEndTs)/1000; activeSession.restEndTs=e.data.restEnd; saveActiveSessionCache(); liveSync(); }
+  else if(a==='open') $('qaTrainBtn').click();
+});
+function renderLiveNotifToggle(){
+  const on=liveNotifOn(), blocked=typeof Notification!=='undefined' && Notification.permission==='denied';
+  document.querySelectorAll('.liveNotifToggle').forEach(t=>t.checked=on);
+  document.querySelectorAll('.liveNotifStatus').forEach(d=>d.textContent = typeof Notification==='undefined'||!('serviceWorker' in navigator) ? 'This browser doesn\'t support it.' : blocked ? 'Notifications are blocked for this app. Turn them on in your phone\'s settings for Physique Lab or Chrome, then try again.' : on ? 'On. It appears when you start a workout and goes away when you finish.' : '');
+}
+document.addEventListener('change',async e=>{
+  if(!e.target.classList.contains('liveNotifToggle')) return;
+  const want=e.target.checked; if(!want && liveNotifOn()) liveSend({clear:true});
+  if(want && typeof Notification!=='undefined' && Notification.permission==='default') await Notification.requestPermission();
+  try{ localStorage.setItem(LIVE_NOTIF_KEY, want && typeof Notification!=='undefined' && Notification.permission==='granted'?'1':'0'); }catch(x){}
+  renderLiveNotifToggle(); liveSync();
+});
 function startRestTimer(ex){
   const baseDuration = parseInt($('restDuration').value,10)||90;
   const isAdaptive = $('adaptiveRestToggle') && $('adaptiveRestToggle').dataset.value==='adaptive';
@@ -10760,6 +10812,8 @@ function startRestTimer(ex){
   if(activeSession.restInterval) clearInterval(activeSession.restInterval);
   activeSession.restInterval = setInterval(updateRestTimerDisplay, 250);
   updateRestTimerDisplay();
+  saveActiveSessionCache();
+  liveSync();
 }
 function updateRestTimerDisplay(){
   const remaining = (activeSession.restEndTs-Date.now())/1000;
@@ -10771,7 +10825,9 @@ function updateRestTimerDisplay(){
     clearInterval(activeSession.restInterval);
     $('rest-timer-wrap').style.display = 'none';
     playBeep();
-    fireRestTimerNotification();
+    if(liveNotifOn()){ if(!liveNextSet().done) liveSend({over:activeSession.restEndTs}); } else fireRestTimerNotification();
+    activeSession.restEndTs = null;
+    saveActiveSessionCache();
     // Rest just ended for a superset/group round — scroll back up to the first exercise in that group
     // so the next round starts from the top, rather than leaving the view sitting on the last exercise
     // of the round that just finished.
@@ -10788,6 +10844,7 @@ function updateRestTimerDisplay(){
 function skipRestTimer(){
   if(activeSession && activeSession.restInterval) clearInterval(activeSession.restInterval);
   $('rest-timer-wrap').style.display = 'none';
+  if(activeSession){ activeSession.restEndTs = null; saveActiveSessionCache(); liveSync(); }
   if(activeSession && activeSession.restForGroupId!=null){
     const groupMembers = activeSession.exercises.filter(e=>e.groupId===activeSession.restForGroupId);
     if(groupMembers.length>=2){
@@ -10904,6 +10961,7 @@ function renderLayoffBanner(){
 }
 function renderSessionExercises(){
   saveActiveSessionCache();
+  liveSync();
   renderLayoffBanner();
   const container = $('session-exercises');
   if(!activeSession || activeSession.exercises.length===0){
@@ -12488,6 +12546,7 @@ function switchGroup(groupKey, preferredTabId){
   switchTab(targetTab);
 }
 function renderQuickAccessBar(){
+  liveSync();
   const trainLabel = $('qaTrainLabel');
   const trainBtn = $('qaTrainBtn');
   if(activeSession){
@@ -14518,6 +14577,7 @@ $('restTimerNotifToggle').addEventListener('change', ()=>{
   }
 });
 updateRestTimerNotifStatus();
+renderLiveNotifToggle(); liveSync();
 
 function silentlyActivateTab(tabId){
   const group = groupForTab(tabId);
