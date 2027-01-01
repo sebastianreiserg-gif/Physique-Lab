@@ -1,0 +1,12 @@
+name: probe
+on: { push: { branches: [android-app] } }
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ls $ANDROID_HOME $ANDROID_HOME/platforms $ANDROID_HOME/build-tools > probe.txt; ls -la /dev/kvm >> probe.txt; gradle --version >> probe.txt; java -version 2>> probe.txt
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git checkout -b android-build; git add probe.txt; git commit -qm probe; git push -f origin android-build
